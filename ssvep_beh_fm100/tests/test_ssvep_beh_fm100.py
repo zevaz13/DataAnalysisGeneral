@@ -305,12 +305,12 @@ def test_severity_cca_on_real_eeg_data_is_borderline_pooled(merged_eeg):
     assert 0.05 < result["p_value"] < 0.10
 
 
-def test_type_axis_on_real_eeg_data_is_significant_pooled(merged_eeg):
+def test_type_axis_on_real_eeg_data_is_not_significant_pooled(merged_eeg):
     """Pins the current M2 finding: pooled, VKS_Angle vs. the EEG ramp-angle
-    circular correlation is significant (p=0.034). It was 0.0505 through
-    MET055 session 1; MET055's session-2 FM100 (pooled) moved it back under."""
+    circular correlation is not significant (p=0.119). It was 0.0505 through
+    MET055 session 1, 0.034 through MET057; MET059 session 1 moved it back over."""
     result = type_axis.circular_correlation_test(merged_eeg["VKS_Angle"].to_numpy(), merged_eeg["ramp_angle_deg"].to_numpy())
-    assert 0.02 < result["p_value"] < 0.05
+    assert 0.10 < result["p_value"] < 0.15
 
 
 # --- joint_concordance_test (M3) --------------------------------------------
@@ -378,7 +378,7 @@ def test_triangle_completion_on_real_data(merged_all_three):
     ramp-angle), pooled, is NOT significant on its own -- this is the
     result the joint test is contrasted against."""
     result = type_axis.circular_correlation_test(merged_all_three["orientation_deg"].to_numpy(), merged_all_three["ramp_angle_deg"].to_numpy())
-    assert result["n"] == 53
+    assert result["n"] == 54
     assert result["p_value"] > 0.05
 
 

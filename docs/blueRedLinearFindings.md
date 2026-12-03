@@ -49,16 +49,16 @@ Hypotheses:
 
 ## Current results
 
-Data as of 2026-11-25: 8 participants (MET050-MET057, all CTR, age > 50),
-15 sessions, 7 with both sessions. MET055 session 2 is off-grid, so the
-analyses below use 14 sessions and 6 two-session pairs (FM100 ICC: 7 pairs).
-MET056 (both sessions) and MET057 (14 steps, 0-2210) enter every analysis
-through their first 11 steps; their 1870-2210 steps are in the per-session
-plots only. PES_BY range 15-106. All p-values
+Data as of 2026-12-03: 9 participants (MET050-MET057 and MET059, all CTR,
+age > 50), 16 sessions, 7 with both sessions. MET055 session 2 is off-grid, so
+the analyses below use 15 sessions and 6 two-session pairs (FM100 ICC: 7
+pairs). MET056 (both sessions), MET057 and MET059 (14 steps, 0-2210) enter
+every analysis through their first 11 steps; their 1870-2210 steps are in the
+per-session plots only. PES_BY range 15-106. All p-values
 uncorrected; many tests were run. Treat everything as leads.
 
 ### Data quality
-- The blue = 0 step falls inside its baseline's min-max in 50/59 reps, but
+- The blue = 0 step falls inside its baseline's min-max in 54/63 reps, but
   sits in the lower half of the baseline trials more often than not.
 - MET050 barely responds (baseline ~0.73 vs non-flicker ~0.63).
 - Rep 1 vs rep 2 agreement per step is weak.
@@ -76,16 +76,16 @@ each rep (same stimulus).
 ### M1. NF vs YF against FM100 blue-yellow
 - NF sits above YF at almost every step.
 - The YF curve carried most of the FM100 relation (better blue-yellow ->
-  YF drops further below its baseline at high blue). With MET056 session 2
-  no feature is significant any more; YF high, the one that had held through
-  MET056 and MET057, falls to +0.36 (p = 0.21) over sessions.
+  YF drops further below its baseline at high blue). Since MET056 session 2
+  no feature is significant; MET059 weakens them further (YF high +0.28,
+  p = 0.32 over sessions).
 
-| Feature vs PES_BY | rho sessions (p), n = 14 | rho participants (p), n = 8 | before MET056b (n = 13 / 8) |
+| Feature vs PES_BY | rho sessions (p), n = 15 | rho participants (p), n = 9 | before MET059 (n = 14 / 8) |
 |---|---|---|---|
-| YF mean | +0.25 (0.39) | +0.45 (0.26) | +0.45 (0.13) / +0.45 (0.26) |
-| YF high | +0.36 (0.21) | +0.31 (0.46) | +0.58 (0.037) / +0.57 (0.14) |
-| NF - YF mean | -0.11 (0.71) | -0.38 (0.35) | -0.30 (0.32) / -0.38 (0.35) |
-| NF - YF high | -0.15 (0.61) | -0.40 (0.32) | -0.36 (0.23) / -0.40 (0.32) |
+| YF mean | +0.19 (0.49) | +0.33 (0.38) | +0.25 (0.39) / +0.45 (0.26) |
+| YF high | +0.28 (0.32) | +0.12 (0.77) | +0.36 (0.21) / +0.31 (0.46) |
+| NF - YF mean | -0.04 (0.88) | -0.20 (0.61) | -0.11 (0.71) / -0.38 (0.35) |
+| NF - YF high | -0.08 (0.78) | -0.22 (0.58) | -0.15 (0.61) / -0.40 (0.32) |
 
 - MET056 session 2 (PES_BY 22, still among the best) has the highest YF
   high of all sessions (1.19) and the most negative gap (high -0.39): the
@@ -94,7 +94,10 @@ each rep (same stimulus).
   session 1).
 - MET057 (PES_BY 65, mid-range) has a low YF at high blue (0.69), which
   is not what its mid-range PES_BY predicts.
-- Dropping MET050: YF high +0.30 (0.34), gap high -0.06.
+- MET059 (PES_BY 27, good) has NF and YF almost on top of each other
+  (gap mean 0.01, high 0.02): hypothesis 1 predicts a large gap for good
+  blue-yellow vision.
+- Dropping MET050: YF high +0.21 (0.50), gap high +0.02.
 - Participant-level rhos barely move for the gap (MET056's two sessions
   average to a similar point), but sessions now carry no signal. The
   relation was carried by the 11-step sessions; both 14-step participants
@@ -124,11 +127,11 @@ across sessions. Band = participant-bootstrap 95% CI. Below 0 = smaller gap
 with worse blue-yellow score.
 
 ### M2. Minimum at 1360?
-- NF: no dip. Contrast 1360 - mean(0, 1700) = +0.04, 95% CI [+0.01, +0.07];
+- NF: no dip. Contrast 1360 - mean(0, 1700) = +0.05, 95% CI [+0.01, +0.08];
   1360 is higher than the ends.
-- YF: -0.08, 95% CI [-0.15, -0.01], 99% of bootstraps below 0 (also 99%
-  before MET056b; 97% before MET057, 90% before MET056). The CI excludes 0:
-  a dip at 1360 under YF, uncorrected.
+- YF: -0.07, 95% CI [-0.14, +0.00], 97% of bootstraps below 0 (99% before
+  MET059 and MET056b; 97% before MET057, 90% before MET056). With MET059
+  the CI touches 0 again: the YF dip at 1360 is a lead, not a result.
 - Per-session minima land almost anywhere along the blue axis.
 - Lead: the pooled YF curve shows two shallow dips, ~510 and ~1360. NF is
   flatter.
@@ -248,6 +251,20 @@ Assessed in the last section of `04_brtest_fm100.ipynb`.
 - This is the first two-session pair above 1700 (one participant), so still
   no pooled curve there.
 
+### MET059 (third participant on the 0-2210 grid)
+- CTR, PES_BY 27 (TES 44, PES_RG 16). Baseline medians NF 1.30, YF 1.30,
+  usual range. Anchor: blue = 0 inside the baseline range in all 4 reps.
+- Both curves stay at baseline across the whole axis (norm NF 0.95-1.08,
+  YF 0.83-1.06). NF high 1.02, YF high 1.00, gap high 0.02. Per-session
+  minimum: NF 510, YF 340.
+- Extended steps (norm, NF / YF): 1870 1.00 / 0.89, 2040 1.08 / 0.99,
+  2210 1.06 / 1.00. NF stays at baseline past 1700.
+- **First 14-step session without the low NF at high blue.** MET055b,
+  MET056 (both sessions) and MET057 had NF high 0.77-0.84; MET059 is 1.02,
+  inside the 11-step range (0.87-1.20). This argues against a setup artifact
+  of the 14-step runs as the sole cause of that pattern, though one session
+  does not settle it.
+
 ## Open questions
 
 - Which blue step is missing in MET052 session 1 `BR_YF_2`.
@@ -277,3 +294,8 @@ Assessed in the last section of `04_brtest_fm100.ipynb`.
   PES_BY is significant any more (YF high +0.58 -> +0.36, p = 0.21 over
   sessions). Sixth ICC pair: NF ICCs rise (high 0.77), YF high drops
   (0.26); FM100 PES_BY ICC 0.71 (n = 7).
+- 2026-12-03: MET059 session 1 added (14 steps, 0-2210; PES_BY 27). NF and
+  YF both flat at baseline (gap ~0). First 14-step session whose NF is not
+  below baseline at high blue. FM100 relations weaken further (YF high +0.28,
+  p = 0.32); YF dip at 1360 CI now reaches 0 ([-0.14, +0.00]). ICCs
+  unchanged (no new pair).
