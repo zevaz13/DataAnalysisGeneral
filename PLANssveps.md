@@ -1,6 +1,6 @@
 # SSVEP project plan
 
-Raw data: `/home/sebas/data/ssveps/` - 81 MATLAB files, 55 subjects.
+Raw data: `/home/sebas/data/ssveps/` - 82 MATLAB files, 56 subjects.
 `METxxx` is the subject id; the filename suffix gives the session
 (none = 1, `b` = 2, `c` = 3; no `c` files exist in this dataset).
 

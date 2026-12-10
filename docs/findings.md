@@ -599,6 +599,61 @@ NF and YF overlap for MET059 (gap ~0) despite a good PES_BY (27), so the
 FM100 relations weaken further (YF high vs PES_BY +0.28, p=0.32), and the
 YF dip at 1360 CI now reaches 0. Details: `docs/blueRedLinearFindings.md`.
 
+## What changed when MET058 joined
+
+Re-run on 2026-12-10 after adding session 1 of **MET058** (healthy control,
+FM100 TES 100 / PES_BY 55): EEG grid, 20 manual presses, FM100 and the
+blue/red linear test (fourth participant on the 0-2210 blue grid). One new
+subject: HC goes from n=30 to n=31 at EEG/FM100 session 1 and from 32 to 33
+for clicks. No second session, so test-retest counts stay put. The "before"
+column is the state after MET059 (the section above).
+
+MET058 is an unremarkable control everywhere except the blue/red test: FM100
+`VKS_Angle` 63 deg (inside the HC range, no outlier flag), within-session
+click scatter 324 (the HC median is 325), EEG trough at red 1778 / green 667
+with a valid surface fit.
+
+| Result | Before (after MET059) | Now, with MET058 |
+|---|---|---|
+| EEG, HC session-1 trough location (red, green) | 1778, 889 | 1778, 889 |
+| EEG, HC vs protan / deutan (ramp_slope_red, Mann-Whitney) | p=0.0098 / p=0.15 | p=0.0079 / p=0.12 |
+| EEG, cluster test protan vs HC / deutan vs HC (largest cluster p) | 0.011 / 0.012 | 0.013 / 0.007 |
+| EEG, CVD gamut specificity (CTR not at bound) | 0.77 (23/30) | 0.77 (24/31) |
+| EEG, PC1 PD vs CTR (Welch) | p=0.71 | p=0.76 |
+| EEG, protan vs deutan cluster seeds (of 200) | 0 | 0 |
+| Behavioral, HC vs PD, mean click location (Hotelling) | p=0.0007 | p=0.0006 |
+| Behavioral, HC vs PD, `orientation_deg` / `along_var` / `perp_var` (uncorrected) | p=0.009 / p=0.051 / p=0.082 | p=0.008 / **p=0.049** / p=0.084 |
+| Behavioral, PD vs HC within-session scatter (Mann-Whitney) | p=0.051 (552 vs 327) | **p=0.049** (552 vs 325) |
+| FM100, CTR vs PD (5 magnitude features, uncorrected) | p=0.014-0.029 | p=0.017-0.035 |
+| FM100, HC vs PD offset (95% CI, p, R²) | 0.95 ([0.25, 1.73], p=0.007, 0.54) | 0.94 ([0.15, 1.65], p=0.015, 0.56) |
+| FM100, offset after dropping flagged controls (R²) | 1.03 (0.51) | 1.01 (0.52) |
+| FM100 vs behavioral, severity (pooled) | r=0.71, p=0.0002 (n=58) | r=0.71, p=0.0002 (n=59) |
+| FM100 vs behavioral, type/axis (pooled) | r=0.41, p=0.0023 (n=58) | r=0.41, p=0.0023 (n=59) |
+| FM100 vs EEG, severity (pooled) | r=0.43, p=0.062 (n=55) | r=0.42, p=0.055 (n=56) |
+| FM100 vs EEG, type/axis (pooled) | r=-0.23, p=0.12 (n=55) | r=-0.24, p=0.095 (n=56) |
+| Clicks vs EEG, type/axis (pooled) | r=-0.17, p=0.20 (n=54) | r=-0.17, p=0.19 (n=55) |
+| Three-way joint concordance (FM100, clicks, EEG) | p=0.0014 | p=0.0016 |
+| Clicks vs EEG pairs (25 tests, FDR), pooled | none survives (0.116) | none survives (0.100) |
+
+**The two borderline behavioral results tip back under 0.05.** HC vs PD
+`along_var` and PD's within-session scatter go from p=0.051 to p=0.049.
+MET058 sits right at the HC median, so this is the usual one-control
+wobble, not new information.
+
+FM100 vs EEG type/axis moves toward significance (p=0.12 -> 0.095) but stays
+above 0.05; MET058's ordinary angle dilutes MET059's tritan-like point a
+little. The FM100 HC vs PD offset loosens (p=0.007 -> 0.015) but holds.
+The FM100 outlier rule now flags MET051 on one feature instead of two (the
+fences moved with the new control); the trimmed analysis still drops MET020
+and MET050.
+
+Blue/red linear test: MET058's NF is below baseline at every step (high
+0.81), so five of six 14-step sessions now show the low NF at high blue;
+MET059 is the only exception. MET058's NF is low everywhere, not only at high
+blue, so it does not settle the setup-change question. FM100 relations stay
+null (YF high vs PES_BY +0.26, p=0.32); the YF dip at 1360 CI is just below
+0 again ([-0.13, -0.00]). Details: `docs/blueRedLinearFindings.md`.
+
 ## The shape of the project
 
 Several ways of looking at the same underlying question -- does someone
@@ -743,7 +798,7 @@ features, `centroid_green` is clearly reliable (ICC=0.71, p=0.00001, n=27 paired
 doesn't undercut M2's headline result -- that used clicks pooled across a
 subject's sessions, a more forgiving question -- but it's a real caveat
 before trusting any single session's numbers on their own. `05_hc_vs_pd.ipynb`
-reran the M1 comparison on HC vs PD specifically (Hotelling p=0.0006; `orientation_deg` (p=0.010) and `along_var` (p=0.050) individually significant too, uncorrected; `perp_var` p=0.064) and found something that has been borderline ever since: PD subjects looked significantly less consistent within a single sitting (Mann-Whitney p=0.023 originally) and show ~70% more within-session click scatter than HC (median 552 vs 327). The test drifted to p=0.053 with MET054 and is back at p=0.043 with MET055 and p=0.047 with MET055b and p=0.050 with MET056, p=0.052 with MET057, p=0.048 with MET056b and p=0.051 with MET059 (n=8 vs 32), so it keeps flipping around the 0.05 line with each control added -- whether PD's motor symptoms show up as noisier clicking is suggestive, not confirmed. `06_outlier_rejection.ipynb`
+reran the M1 comparison on HC vs PD specifically (Hotelling p=0.0006; `orientation_deg` (p=0.010) and `along_var` (p=0.050) individually significant too, uncorrected; `perp_var` p=0.064) and found something that has been borderline ever since: PD subjects looked significantly less consistent within a single sitting (Mann-Whitney p=0.023 originally) and show ~70% more within-session click scatter than HC (median 552 vs 327). The test drifted to p=0.053 with MET054 and is back at p=0.043 with MET055 and p=0.047 with MET055b and p=0.050 with MET056, p=0.052 with MET057, p=0.048 with MET056b, p=0.051 with MET059 and p=0.049 with MET058 (n=8 vs 33), so it keeps flipping around the 0.05 line with each control added -- whether PD's motor symptoms show up as noisier clicking is suggestive, not confirmed. `06_outlier_rejection.ipynb`
 added ellipse-based outlier detection (per-subject and per-group) and ran
 it everywhere: flagged fractions come back similar and unremarkable across
 every group (10.5%-15.5% of clicks) -- an honest "nothing alarming" result,
@@ -929,8 +984,8 @@ ones, just weaker** -- which is itself a consistent, sensible pattern: EEG
 has been the noisier, more indirect measure everywhere else in this
 project too.
 
-- **Severity** points the same way overall (r=0.43, n=55) but is no longer significant (p=0.062; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
-- **Type/axis** is no longer significant overall (r=-0.23, p=0.12, n=55; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b). MET059's tritan-like FM100 angle (-86 deg) is what moved it. Within
+- **Severity** points the same way overall (r=0.42, n=56) but is no longer significant (p=0.055; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
+- **Type/axis** is no longer significant overall (r=-0.24, p=0.095, n=56; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b, p=0.12 with MET059). MET059's tritan-like FM100 angle (-86 deg) is what moved it. Within
   groups, only deutan shows a significant relationship (r=0.63, p=0.028,
   n=8) -- it held up when MET048 joined (it was p=0.034 at n=7) and again
   when MET049 (protan) joined, which is encouraging, but at that size it's
@@ -1029,7 +1084,7 @@ not a settled finding yet).
   marginal results (HC vs deutan in the EEG, PD's within-session scatter in
   the clicks) back above p=0.05. MET053's second session, a repeat of an
   existing control, did the same to one more (HC vs PD `along_var`, p=0.049
-  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12.
+  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12. MET058 moved the two behavioral results back to p=0.049 and FM100-vs-EEG type/axis to p=0.095.
 
 ## Come play
 
