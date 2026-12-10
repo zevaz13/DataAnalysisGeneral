@@ -221,8 +221,8 @@ from MET056 on. Cross-session analyses use the common first 11 steps.
 `04` also loads FM100 (`sys.path.append("../../standardizedScores/FM100/scripts")`)
 to compare against `PES_BY`, so FM100 must be up to date for those cells.
 
-Notebooks `01`-`03` are early exploration on different files (pilot, 10 vs
-20 Hz); `03` has a hardcoded `PARTICIPANTS` list. `04` is the one that
+Notebooks `01`-`03` are early exploration (pilot, 10 vs
+20 Hz); `03` picks up every file in `BRtest/` like `04`. `04` is the one that
 matters.
 
 ## 3. Core notebooks
