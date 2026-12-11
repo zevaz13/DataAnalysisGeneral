@@ -65,6 +65,14 @@ exploration (01-03) stays as is.
 - [ ] Compare SNR options (bands/harmonics/channels, TRCA, baseline-learned spatial filter)
 - [ ] Artifact handling without ICA (epoch rejection, EOG regression); test blink impact on the 10 Hz score
 
+### M5. Collaborator notebook `05_brtest_11DEC26` (started 2026-12-11)
+Design: `docs/superpowers/specs/2026-12-11-brtest-05-notebook-design.md`. Built cell by cell; paths only in the first cell.
+- [x] Raw-data loader `blueredLinear/scripts/brtest.py` (+ tests): `METxxx[b|c][L].mat`, session fixes, no normalization
+- [x] Opening cells: paths, documented session fixes, load, FM100 match by name, load check
+- [ ] Sebastian's context in the session-fixes cell
+- [ ] Normalization (explored in the notebook)
+- [ ] Plots (listed here as agreed)
+
 Open: MET052 `BR_YF_2` has 10 steps (unknown which); session 1 YF uses rep 1 only.
 Open: decide whether MET055b's YF features (interpolated) join the main analyses.
 Open: six of seven 14-step sessions (MET055b, MET056, MET056b, MET057, MET058, MET059b) show the lowest NF at high blue; only MET059 session 1 does not (NF high 1.02). MET059 shows it in one session and not the other on the same setup, and MET058/MET059b are low from blue = 0 on: points to a session-level NF drop between the baseline and BR runs, not the 14-step setup. Check blue = 0 vs baseline in all low-NF sessions.
