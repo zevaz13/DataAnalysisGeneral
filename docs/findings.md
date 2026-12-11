@@ -654,6 +654,62 @@ blue, so it does not settle the setup-change question. FM100 relations stay
 null (YF high vs PES_BY +0.26, p=0.32); the YF dip at 1360 CI is just below
 0 again ([-0.13, -0.00]). Details: `docs/blueRedLinearFindings.md`.
 
+## What changed when MET059's second session joined
+
+Re-run on 2026-12-11 after adding session 2 of **MET059** (healthy control,
+FM100 TES 44 -> 24, PES_BY 27 -> 12): EEG grid, 20 manual presses, FM100 and
+the blue/red linear test (second participant with both sessions on the
+0-2210 blue grid). No new subject, so every session-1 result (EEG
+comparisons, clusters, gamut, PC1, HC vs PD shape features and scatter) is
+unchanged. Two-session counts: 27 subjects now have two EEG sessions (21
+HC), 28 have two FM100 sessions, and 29 HC have two behavioral sessions. The
+"before" column is the state after MET058 (the section above).
+
+MET059's tritan-like FM100 angle did not repeat: `VKS_Angle` goes from -86
+deg (session 1) to +51 deg (session 2, ordinary for a control). MET059 is no
+longer flagged as a FM100 outlier on `VKS_Angle`. Its EEG trough also moved
+(red 1778 / green 889 -> 1422 / 1333).
+
+| Result | Before (after MET058) | Now, with MET059b |
+|---|---|---|
+| EEG, session-1 comparisons (clusters, HC vs subtypes, gamut, PC1) | -- | unchanged |
+| EEG, HC session-2 trough location (red, green) | 1778, 667 (n=20) | 1778, 667 (n=21) |
+| EEG, test-retest ICC: `ramp_slope_red` / `gain` / trough `depth` | 0.90 / 0.89 / 0.74 (n=26) | 0.89 / 0.89 / 0.75 (n=27) |
+| EEG test-retest, `ramp_magnitude` ICC / `ramp_angle_deg` circ r | 0.74 / 0.63 (n=26) | 0.74 / 0.64 (n=27) |
+| EEG test-retest within HC, `ramp_magnitude` ICC / `ramp_angle_deg` circ r | 0.70 / 0.53 (p=0.051, n=20) | 0.70 / **0.55 (p=0.046, n=21)** |
+| Behavioral, HC vs PD, mean click location (Hotelling) | p=0.0006 | p=0.0005 |
+| Behavioral, HC session-to-session ICC: `centroid_green` / `along_var` | 0.70 / 0.34 (p=0.026), n=28 | 0.71 / 0.34 (p=0.023), n=29 |
+| Behavioral, HC session-to-session `centroid_red` ICC / `orientation_deg` circ r | 0.35 (p=0.031) / 0.46 (p=0.070) | 0.35 (p=0.029) / 0.47 (p=0.059) |
+| FM100, test-retest TES ICC / `VKS_Angle` circ r | 0.90 / 0.30 (p=0.17, n=27) | 0.90 / 0.25 (p=0.22, n=28) |
+| FM100, CTR vs PD (5 magnitude features, uncorrected) | p=0.017-0.035 | p=0.017-0.035 |
+| FM100, HC vs PD offset (95% CI, p, R²) | 0.94 ([0.15, 1.65], p=0.015, 0.56) | 0.94 ([0.16, 1.65], p=0.013, 0.55) |
+| FM100, offset after dropping flagged controls (R²) | 1.01 (0.52) | 1.02 (0.52) |
+| FM100 vs behavioral, severity (pooled) | r=0.71, p=0.0002 (n=59) | r=0.71, p=0.0002 (n=59) |
+| FM100 vs behavioral, type/axis (pooled) | r=0.41, p=0.0023 (n=59) | r=0.41, p=0.0023 (n=59) |
+| FM100 vs EEG, severity (pooled) | r=0.42, p=0.055 (n=56) | r=0.42, p=0.058 (n=56) |
+| FM100 vs EEG, type/axis (pooled) | r=-0.24, p=0.095 (n=56) | r=-0.26, p=0.063 (n=56) |
+| Clicks vs EEG, type/axis (pooled) | r=-0.17, p=0.19 (n=55) | r=-0.17, p=0.19 (n=55) |
+| Three-way joint concordance (FM100, clicks, EEG) | p=0.0016 | p=0.0012 |
+| Clicks vs EEG pairs (25 tests, FDR), pooled | none survives (0.100) | none survives (0.106) |
+
+**MET059's tritan-like FM100 point was a one-session result.** Averaged
+over both sessions, its angle is ordinary, so FM100 vs EEG type/axis
+recovers part of what MET059 session 1 took away (p=0.12 -> 0.095 -> 0.063),
+still above 0.05. The FM100 `VKS_Angle` test-retest circ r drops (0.30 ->
+0.25) for the same reason.
+
+**Within-HC EEG ramp-angle repeatability is back under 0.05** (circ r 0.55,
+p=0.046; it was 0.58 / p=0.037 before MET056b, 0.53 / p=0.051 since). Same
+caveat as every angle measure here: single pairs move it across the line.
+
+Blue/red linear test: MET059's NF, flat at baseline in session 1 (high
+1.02), is below baseline at every step in session 2 (0.76-0.90, high 0.81).
+That makes six of seven 14-step sessions with the low NF at high blue, and
+the one exception now has a low-NF session on the same setup. MET059 being
+the seventh pair lowers most NF ICCs (high 0.77 -> 0.62). The YF dip at 1360
+CI now excludes 0 ([-0.135, -0.018]). FM100 relations stay null (YF high vs
+PES_BY +0.22, p=0.41). Details: `docs/blueRedLinearFindings.md`.
+
 ## The shape of the project
 
 Several ways of looking at the same underlying question -- does someone
@@ -984,8 +1040,8 @@ ones, just weaker** -- which is itself a consistent, sensible pattern: EEG
 has been the noisier, more indirect measure everywhere else in this
 project too.
 
-- **Severity** points the same way overall (r=0.42, n=56) but is no longer significant (p=0.055; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
-- **Type/axis** is no longer significant overall (r=-0.24, p=0.095, n=56; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b, p=0.12 with MET059). MET059's tritan-like FM100 angle (-86 deg) is what moved it. Within
+- **Severity** points the same way overall (r=0.42, n=56) but is no longer significant (p=0.058; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
+- **Type/axis** is no longer significant overall (r=-0.26, p=0.063, n=56; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b, p=0.12 with MET059, p=0.095 with MET058). MET059's tritan-like FM100 angle (-86 deg) in session 1 is what moved it; it did not repeat in session 2 (+51 deg), which brought p back to 0.063. Within
   groups, only deutan shows a significant relationship (r=0.63, p=0.028,
   n=8) -- it held up when MET048 joined (it was p=0.034 at n=7) and again
   when MET049 (protan) joined, which is encouraging, but at that size it's
@@ -1084,7 +1140,7 @@ not a settled finding yet).
   marginal results (HC vs deutan in the EEG, PD's within-session scatter in
   the clicks) back above p=0.05. MET053's second session, a repeat of an
   existing control, did the same to one more (HC vs PD `along_var`, p=0.049
-  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12. MET058 moved the two behavioral results back to p=0.049 and FM100-vs-EEG type/axis to p=0.095.
+  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12. MET058 moved the two behavioral results back to p=0.049 and FM100-vs-EEG type/axis to p=0.095. MET059's second session left the session-1 results alone, moved FM100-vs-EEG type/axis to p=0.063 (its tritan-like angle did not repeat) and brought within-HC EEG ramp-angle repeatability back under 0.05 (p=0.046).
 
 ## Come play
 
