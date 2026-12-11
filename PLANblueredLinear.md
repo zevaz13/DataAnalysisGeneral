@@ -77,6 +77,8 @@ Design: `docs/superpowers/specs/2026-12-11-brtest-05-notebook-design.md`. Built 
 - [x] LEAD-BASELINE NORM [0 1]: (br - `lead_mean`) / (`base_med` - `lead_mean`); same plots, y fixed to -0.5..2 (MET050 s1 denominator 0.07-0.09 blows up)
 - [x] HEATMAPS: one per normalization (NF, YF side by side), rows = participant-sessions, cells at true blue levels, centered at 1
 - [x] Traces colored by PES_BY (BASELINE NORM): NF, YF, NF - YF; all sessions, median split by PES_BY, session 1 vs 2
+- [x] FEATURES: low (0-340) and high (1360-1700) window means, BASELINE NORM, blue <= 1700 only; per-participant plot (NF/YF, s1 filled / s2 hollow); high NF - YF per participant; high NF, YF, NF - YF vs PES_BY by session (no clear relation; s2 NF rho 0.64, p 0.09, n 8)
+- [x] Group average curves (BASELINE NORM, 0-1700, MET055b interpolated): NF + YF mean +/- 1 SE; session 1, session 2, both (sessions averaged per participant)
 - [ ] Other normalizations (explored in the notebook)
 - [ ] Plots (listed here as agreed)
 
