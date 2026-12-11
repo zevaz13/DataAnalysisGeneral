@@ -73,7 +73,11 @@ Design: `docs/superpowers/specs/2026-12-11-brtest-05-notebook-design.md`. Built 
 - [x] Plots: lead mean per session (NF vs YF, box), baseline grid + boxes + session 1 vs 2, raw BR runs per filter (runs + mean) and NF vs YF (mean of runs); 0-2210 sessions at full range
 - [x] References per session x filter: `base_med` (median of 8 baseline trials), `lead_mean` (mean of non-flicker trials)
 - [x] Sebastian's context in the session-fixes cell
-- [ ] Normalization (explored in the notebook)
+- [x] BASELINE NORM: br / `base_med` (same participant, session, filter); runs per filter + mean, NF vs YF mean
+- [x] LEAD-BASELINE NORM [0 1]: (br - `lead_mean`) / (`base_med` - `lead_mean`); same plots, y fixed to -0.5..2 (MET050 s1 denominator 0.07-0.09 blows up)
+- [x] HEATMAPS: one per normalization (NF, YF side by side), rows = participant-sessions, cells at true blue levels, centered at 1
+- [x] Traces colored by PES_BY (BASELINE NORM): NF, YF, NF - YF; all sessions, median split by PES_BY, session 1 vs 2
+- [ ] Other normalizations (explored in the notebook)
 - [ ] Plots (listed here as agreed)
 
 Open: MET052 `BR_YF_2` has 10 steps (unknown which); session 1 YF uses rep 1 only.
