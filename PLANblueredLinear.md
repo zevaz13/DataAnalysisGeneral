@@ -69,8 +69,10 @@ exploration (01-03) stays as is.
 Design: `docs/superpowers/specs/2026-12-11-brtest-05-notebook-design.md`. Built cell by cell; paths only in the first cell.
 - [x] Raw-data loader `blueredLinear/scripts/brtest.py` (+ tests): `METxxx[b|c][L].mat`, session fixes, no normalization
 - [x] Opening cells: paths, documented session fixes, load (counts + example rows of each trial kind), FM100 matched by name, summary per session (FM100, blue conditions per filter + range, base/lead/br trials per run)
-- [ ] Plots include the 0-2210 sessions (MET056 on) over their full range
-- [ ] Sebastian's context in the session-fixes cell
+- [x] Plot: non-flicker (lead) trials per participant-session, run means + individual trials, NF vs YF
+- [x] Plots: lead mean per session (NF vs YF, box), baseline grid + boxes + session 1 vs 2, raw BR runs per filter (runs + mean) and NF vs YF (mean of runs); 0-2210 sessions at full range
+- [x] References per session x filter: `base_med` (median of 8 baseline trials), `lead_mean` (mean of non-flicker trials)
+- [x] Sebastian's context in the session-fixes cell
 - [ ] Normalization (explored in the notebook)
 - [ ] Plots (listed here as agreed)
 
