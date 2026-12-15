@@ -32,7 +32,7 @@ def test_parse_name_handles_session_and_L_suffix():
 
 
 def test_load_trials_real_data(trials):
-    assert trials[["pid", "session"]].drop_duplicates().shape[0] == 18
+    assert trials[["pid", "session"]].drop_duplicates().shape[0] == 19
     s = trials[(trials.pid == "MET059") & (trials.session == 2)]
     assert (s.kind == "base").sum() == 16 and (s.kind == "br").sum() == 56  # 2 filt x 8; 2 filt x 2 rep x 14
     assert sorted(s[s.kind == "br"].blue.unique()) == list(range(0, 2211, 170))

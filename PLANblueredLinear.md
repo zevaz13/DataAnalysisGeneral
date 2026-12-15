@@ -77,14 +77,14 @@ Design: `docs/superpowers/specs/2026-12-11-brtest-05-notebook-design.md`. Built 
 - [x] LEAD-BASELINE NORM [0 1]: (br - `lead_mean`) / (`base_med` - `lead_mean`); same plots, y fixed to -0.5..2 (MET050 s1 denominator 0.07-0.09 blows up)
 - [x] HEATMAPS: one per normalization (NF, YF side by side), rows = participant-sessions, cells at true blue levels, centered at 1
 - [x] Traces colored by PES_BY (BASELINE NORM): NF, YF, NF - YF; all sessions, median split by PES_BY, session 1 vs 2
-- [x] FEATURES: low (0-340) and high (1360-1700) window means, BASELINE NORM, blue <= 1700 only; per-participant plot (NF/YF, s1 filled / s2 hollow); high NF - YF per participant; high NF, YF, NF - YF vs PES_BY by session (no clear relation; s2 NF rho 0.64, p 0.09, n 8)
+- [x] FEATURES: low (0-340) and high (1360-1700) window means, BASELINE NORM, blue <= 1700 only; per-participant plot (NF/YF, s1 filled / s2 hollow); high NF - YF per participant; high NF, YF, NF - YF vs PES_BY by session (no clear relation; s2 NF rho 0.68, p 0.04, n 9 since MET058b, was 0.64, p 0.09; uncorrected, carried by MET058 s2)
 - [x] Group average curves (BASELINE NORM, 0-1700, MET055b interpolated): NF + YF mean +/- 1 SE; session 1, session 2, both (sessions averaged per participant)
 - [ ] Other normalizations (explored in the notebook)
 - [ ] Plots (listed here as agreed)
 
 Open: MET052 `BR_YF_2` has 10 steps (unknown which); session 1 YF uses rep 1 only.
 Open: decide whether MET055b's YF features (interpolated) join the main analyses.
-Open: six of seven 14-step sessions (MET055b, MET056, MET056b, MET057, MET058, MET059b) show the lowest NF at high blue; only MET059 session 1 does not (NF high 1.02). MET059 shows it in one session and not the other on the same setup, and MET058/MET059b are low from blue = 0 on: points to a session-level NF drop between the baseline and BR runs, not the 14-step setup. Check blue = 0 vs baseline in all low-NF sessions.
+Open: six of eight 14-step sessions (MET055b, MET056, MET056b, MET057, MET058, MET059b) show the lowest NF at high blue; MET059 s1 and MET058b do not (NF high 1.02, 1.06). MET058 and MET059 each show it in one session only, on the same setup, and the low-NF sessions are low from blue = 0 on: points to a session-level NF drop between the baseline and BR runs, not the 14-step setup. MET058's NF baseline was low in both sessions, so not a baseline artifact. Check blue = 0 vs baseline in all low-NF sessions.
 
 Blue grid change: from MET056 on, BR runs have 14 steps of 170 over 0-2210
 (first 11 = old 0-1700 grid). MET055b is a setup error: 14 steps over 0-1700
@@ -92,17 +92,18 @@ Blue grid change: from MET056 on, BR runs have 14 steps of 170 over 0-2210
 levels, excludes it from step-aligned/window analyses, and assesses it in its
 last section. Cross-session analyses use the common 0-1700 grid.
 
-### Findings so far (n = 10 participants, 17 on-grid sessions + MET055b, 7 on-grid pairs; updated 2026-12-11)
+### Findings so far (n = 10 participants, 18 on-grid sessions + MET055b, 8 on-grid pairs; updated 2026-12-15)
 Normalization: score / median of the 8-trial baseline (same filter). Floor is reference only.
 Detail and before/after numbers: `docs/blueRedLinearFindings.md`.
-- NF sits above YF almost everywhere. The FM100 relation that lived in the YF curve is gone since MET056b: YF high vs PES_BY +0.22 over sessions (p = 0.41; +0.26 before MET059b, +0.28 before MET058, +0.36 before MET059, +0.58 before MET056b), +0.15 over participants (p = 0.68). Gap high +0.05 (p = 0.86). Nothing significant.
+- NF sits above YF almost everywhere. The FM100 relation that lived in the YF curve is gone since MET056b: YF high vs PES_BY +0.14 over sessions (p = 0.59; +0.22 before MET058b, +0.26 before MET059b, +0.28 before MET058, +0.36 before MET059, +0.58 before MET056b), +0.21 over participants (p = 0.56). Gap high +0.10 (p = 0.68). Nothing significant.
+- MET058b (PES_BY 92, worse than s1's 55): the reverse of its session 1. NF at or above baseline at all 14 steps (high 1.06, mean 1.09), YF below (high 0.79); gap high +0.27 (s1 -0.11). 1870-2210 NF 1.06/1.05/1.07. Worse PES_BY with a larger gap: against hypothesis 1 within one person.
 - MET059b (PES_BY 12, best of all): NF below baseline at all 14 steps (high 0.81, mean 0.83), including blue = 0 (0.84); session 1 was flat at baseline. YF above NF (gap high -0.10). 1870-2210 NF 0.86/0.79/0.82.
 - MET058 (PES_BY 55): NF below baseline at all 14 steps (high 0.81, mean 0.82), YF above NF (gap high -0.11); 1870-2210 NF 0.75/0.76/0.79. Low NF baseline that day (0.95).
 - MET059 s1 (PES_BY 27): NF and YF both flat at baseline (gap ~0; NF high 1.02, YF high 1.00); 1870-2210 NF 1.00/1.08/1.06.
 - MET056b (PES_BY 22): NF below baseline at every step again (high 0.79; MET056's two sessions are the two lowest), YF above baseline at high blue (1.19, highest of all), gap -0.39 (lowest). Low YF baseline that day (0.96 vs 1.14).
 - Six of seven 14-step sessions (MET055b, MET056, MET056b, MET057, MET058, MET059b) have the lowest NF at high blue; MET059 s1 does not. MET056 repeats it a week apart; MET059 does not.
-- No dip at 1360 under NF (+0.04, 95% CI [+0.01, +0.07]). YF: -0.08 [-0.14, -0.02] (CI touched 0 with MET059; clearly below 0 with MET059b).
-- Anchor: blue = 0 step inside the baseline min-max in 59/71 reps, lower half more often than not.
-- ICC(A,1), n = 7: YF low 0.82, YF mean 0.65, NF high 0.62, NF mean 0.46, gap 0.39-0.61, YF high 0.21, PES_BY 0.73 (n = 8). MET059 as the seventh pair lowered the NF ICCs (n = 6: NF high 0.77, NF mean 0.58, YF mean 0.71); only YF low has a CI above 0.
-- 1870-2210 steps: MET056 s1 vs s2 close (NF 0.82/0.97/0.82 vs 0.79/0.90/0.80); MET059 not (NF 1.00/1.08/1.06 vs 0.86/0.79/0.82).
-- NF curve shape repeats better than YF (mean s1-vs-s2 rho 0.20 vs -0.11). Rep 1 vs rep 2 agreement per step is weak.
+- No dip at 1360 under NF (+0.05, 95% CI [+0.02, +0.07]). YF: -0.08 [-0.13, -0.02] (CI touched 0 with MET059; clearly below 0 since MET059b).
+- Anchor: blue = 0 step inside the baseline min-max in 62/75 reps, lower half more often than not.
+- ICC(A,1), n = 8: YF low 0.80, YF mean 0.62, NF high 0.39, NF mean 0.07, gap 0.15-0.43, YF high 0.16, PES_BY 0.68 (n = 9). MET058 as the eighth pair (NF flips, mean |s1 - s2| 0.26) collapses the NF ICCs (n = 7: NF high 0.62, NF mean 0.46); only YF low has a CI above 0.
+- 1870-2210 steps: MET056 s1 vs s2 close (NF 0.82/0.97/0.82 vs 0.79/0.90/0.80); MET059 not (NF 1.00/1.08/1.06 vs 0.86/0.79/0.82); MET058 not (NF 0.75/0.76/0.79 vs 1.06/1.05/1.07).
+- NF curve shape repeats better than YF (mean s1-vs-s2 rho 0.20 vs -0.08), but NF levels now differ more (mean |s1 - s2| 0.13 vs 0.12). Rep 1 vs rep 2 agreement per step is weak.

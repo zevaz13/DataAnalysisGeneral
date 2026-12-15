@@ -710,6 +710,78 @@ the seventh pair lowers most NF ICCs (high 0.77 -> 0.62). The YF dip at 1360
 CI now excludes 0 ([-0.135, -0.018]). FM100 relations stay null (YF high vs
 PES_BY +0.22, p=0.41). Details: `docs/blueRedLinearFindings.md`.
 
+## What changed when MET058's second session joined
+
+Re-run on 2026-12-15 after adding session 2 of **MET058** (healthy control,
+FM100 TES 100 -> 128, PES_BY 55 -> 92): EEG grid, 20 manual presses, FM100
+and the blue/red linear test (third participant with both sessions on the
+0-2210 blue grid). No new subject, so every session-1 result (EEG
+comparisons, clusters, gamut, PC1) is unchanged. Two-session counts: 28
+subjects now have two EEG sessions (22 HC), 29 have two FM100 sessions, and
+30 HC have two behavioral sessions. The "before" column is the state after
+MET059b (the section above).
+
+MET058 scored worse on the FM100 the second time, all of it on the blue-yellow
+axis (PES_BY 55 -> 92, PES_RG 45 -> 36); its `VKS_Angle` barely moved (63 -> 70 deg) and it is
+not flagged as an outlier. Its EEG trough moved (red 1778 / green 667 ->
+2489 / 1333).
+
+| Result | Before (after MET059b) | Now, with MET058b |
+|---|---|---|
+| EEG, session-1 comparisons (clusters, HC vs subtypes, gamut, PC1) | -- | unchanged |
+| EEG, HC session-2 trough location (red, green) | 1778, 667 (n=21) | 1778, 667 (n=22) |
+| EEG, test-retest ICC: `ramp_slope_red` / `gain` / trough `depth` | 0.89 / 0.89 / 0.75 (n=27) | 0.89 / 0.89 / 0.75 (n=28) |
+| EEG, test-retest ICC: fitted trough `green` | 0.51 (n=17) | 0.74 (n=18) |
+| EEG test-retest, `ramp_magnitude` ICC / `ramp_angle_deg` circ r | 0.74 / 0.64 (n=27) | 0.74 / 0.68 (n=28) |
+| EEG test-retest within HC, `ramp_magnitude` ICC / `ramp_angle_deg` circ r | 0.70 / 0.55 (p=0.046, n=21) | 0.69 / 0.62 (p=0.017, n=22) |
+| Behavioral, HC vs PD, mean click location (Hotelling) | p=0.0005 | p=0.0005 |
+| Behavioral, HC vs PD, `orientation_deg` / `along_var` / `perp_var` (uncorrected) | p=0.008 / p=0.049 / p=0.084 | p=0.016 / p=0.049 / p=0.084 |
+| Behavioral, HC session-to-session ICC: `centroid_green` / `along_var` | 0.71 / 0.34 (p=0.023), n=29 | 0.71 / 0.34 (p=0.023), n=30 |
+| Behavioral, HC session-to-session `centroid_red` ICC / `orientation_deg` circ r | 0.35 (p=0.029) / 0.47 (p=0.059) | 0.38 (p=0.016) / **0.47 (p=0.048)** |
+| FM100, test-retest TES ICC / `VKS_Angle` circ r | 0.90 / 0.25 (p=0.22, n=28) | 0.90 / 0.26 (p=0.19, n=29) |
+| FM100, CTR vs PD (5 magnitude features, uncorrected) | p=0.017-0.035 | p=0.017-0.035 |
+| FM100, HC vs PD offset (95% CI, p, R²) | 0.94 ([0.16, 1.65], p=0.013, 0.55) | 0.93 ([0.15, 1.65], p=0.015, 0.56) |
+| FM100, offset after dropping flagged controls (R²) | 1.02 (0.52) | 1.01 (0.52) |
+| FM100 vs behavioral, severity (pooled) | r=0.71, p=0.0002 (n=59) | r=0.71, p=0.0002 (n=59) |
+| FM100 vs behavioral, type/axis (pooled) | r=0.41, p=0.0023 (n=59) | r=0.40, p=0.0028 (n=59) |
+| FM100 vs EEG, severity (pooled) | r=0.42, p=0.058 (n=56) | r=0.42, p=0.054 (n=56) |
+| FM100 vs EEG, type/axis (pooled) | r=-0.26, p=0.063 (n=56) | r=-0.27, p=0.060 (n=56) |
+| Clicks vs EEG, type/axis (pooled) | r=-0.17, p=0.19 (n=55) | r=-0.16, p=0.22 (n=55) |
+| Three-way joint concordance (FM100, clicks, EEG) | p=0.0012 | p=0.0024 |
+| Clicks vs EEG pairs (25 tests, FDR), pooled | none survives (0.106) | none survives (0.189) |
+
+**Most of the behavioral movement is an angle wrap-around, not a change in
+MET058's clicks.** MET058's click line is nearly horizontal in both sessions
+(7.7 deg in session 1, 175.7 deg in session 2: 12 deg apart on an axial
+scale). Pooled over both sessions it sits at 179.9 deg, which on the 0-180
+scale lands next to the CVD subjects (133-179) instead of the other controls
+(most at 2-33). Linear tests on `orientation_deg` read that as a big jump.
+That is what weakens HC vs PD `orientation_deg` (p=0.008 -> 0.016), the
+clicks-vs-EEG orientation pairs (orientation vs `ramp_slope_red` r=0.37 ->
+0.27, which drops the best FDR-corrected p from 0.106 to 0.189), the
+FM100-vs-clicks type/axis r (0.41 -> 0.40) and the three-way concordance
+(p=0.0012 -> 0.0024). The circular statistics used for session-to-session
+orientation are not affected (circ r 0.47, now p=0.048). Lead: the linear
+orientation tests should probably use an axial/circular version, or a
+representation that does not wrap at 0/180 for horizontal lines.
+
+**Within-HC EEG ramp-angle repeatability strengthens** (circ r 0.55 ->
+0.62, p=0.046 -> 0.017); the fitted trough green coordinate is now
+moderately repeatable (ICC 0.51 -> 0.74, n=18).
+
+Blue/red linear test: MET058 reverses MET059's pattern. Session 1 had NF
+below baseline at every step (high 0.81); session 2 has NF at or above
+baseline at every step (0.97-1.30, high 1.06) and YF below it (0.63-0.90),
+so the NF - YF gap goes from negative to clearly positive (high -0.11 ->
++0.27, the largest change of any pair). The NF baseline was low in both
+sessions (median 0.95 / 0.91), so the low-NF session is not explained by
+the baseline. Six of eight 14-step sessions now show the low NF at high
+blue; the two participants with two 14-step sessions besides MET056 show it
+in one session only. MET058 as the eighth pair drops every NF ICC (high
+0.62 -> 0.39, mean 0.46 -> 0.07) and the gap ICCs (high 0.39 -> 0.17); YF
+low stays the most repeatable feature (0.80). FM100 relations stay null
+(YF high vs PES_BY +0.14, p=0.59). Details: `docs/blueRedLinearFindings.md`.
+
 ## The shape of the project
 
 Several ways of looking at the same underlying question -- does someone
@@ -1040,8 +1112,8 @@ ones, just weaker** -- which is itself a consistent, sensible pattern: EEG
 has been the noisier, more indirect measure everywhere else in this
 project too.
 
-- **Severity** points the same way overall (r=0.42, n=56) but is no longer significant (p=0.058; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
-- **Type/axis** is no longer significant overall (r=-0.26, p=0.063, n=56; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b, p=0.12 with MET059, p=0.095 with MET058). MET059's tritan-like FM100 angle (-86 deg) in session 1 is what moved it; it did not repeat in session 2 (+51 deg), which brought p back to 0.063. Within
+- **Severity** points the same way overall (r=0.42, n=56) but is no longer significant (p=0.054; it was r=0.48, p=0.026 before MET054's second session and MET055 joined), is much weaker than with behavioral data, and (same as before) doesn't hold up within any single group at our current sample sizes.
+- **Type/axis** is no longer significant overall (r=-0.27, p=0.060, n=56; p=0.026 before MET055, p=0.0505 with MET055's first session only, p=0.034 before MET056, p=0.038-0.039 with MET056 and MET057, p=0.034 with MET056b, p=0.12 with MET059, p=0.095 with MET058, p=0.063 with MET059b). MET059's tritan-like FM100 angle (-86 deg) in session 1 is what moved it; it did not repeat in session 2 (+51 deg), which brought p back to 0.063 (0.060 with MET058b). Within
   groups, only deutan shows a significant relationship (r=0.63, p=0.028,
   n=8) -- it held up when MET048 joined (it was p=0.034 at n=7) and again
   when MET049 (protan) joined, which is encouraging, but at that size it's
@@ -1140,7 +1212,7 @@ not a settled finding yet).
   marginal results (HC vs deutan in the EEG, PD's within-session scatter in
   the clicks) back above p=0.05. MET053's second session, a repeat of an
   existing control, did the same to one more (HC vs PD `along_var`, p=0.049
-  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12. MET058 moved the two behavioral results back to p=0.049 and FM100-vs-EEG type/axis to p=0.095. MET059's second session left the session-1 results alone, moved FM100-vs-EEG type/axis to p=0.063 (its tritan-like angle did not repeat) and brought within-HC EEG ramp-angle repeatability back under 0.05 (p=0.046).
+  to 0.053) and otherwise only touched reliability numbers. MET054's second session and MET055 then moved results in both directions at once: PD's within-session scatter and `along_var` came back under 0.05, one click-vs-EEG pair survived correction for the first time, and the FM100-vs-EEG pooled results slipped to p=0.056 and p=0.0505. MET055's second session reversed two of those (the click-vs-EEG survivor is gone, FM100-vs-EEG type/axis is back at p=0.034) -- the clearest sign yet that these borderline results are not stable enough to hang a conclusion on. MET056 (a first-session control) flipped nothing: HC vs PD `along_var` and PD's within-session scatter both sit at p=0.050. MET057 moved them to p=0.052 and MET056's second session back to p=0.048. MET059 moved them to p=0.051 and, with a tritan-like FM100 angle, took the FM100-vs-EEG type/axis result from p=0.034 to p=0.12. MET058 moved the two behavioral results back to p=0.049 and FM100-vs-EEG type/axis to p=0.095. MET059's second session left the session-1 results alone, moved FM100-vs-EEG type/axis to p=0.063 (its tritan-like angle did not repeat) and brought within-HC EEG ramp-angle repeatability back under 0.05 (p=0.046). MET058's second session (a click-line angle that wraps from 8 to 180 deg when pooled) weakened HC vs PD `orientation_deg` to p=0.016 and the three-way concordance to p=0.0024, and strengthened within-HC EEG ramp-angle repeatability (p=0.017).
 
 ## Come play
 
